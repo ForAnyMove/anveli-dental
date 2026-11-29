@@ -18,26 +18,26 @@ import { Settings } from './pages/Settings';
 export const App: React.FC = () => {
   return (
     <AppProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route element={<AppLayout />}>
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/campaigns" element={<Campaigns />} />
-            <Route path="/segments" element={<LeadSegments />} />
-            <Route path="/flows" element={<ConversationFlows />} />
-            <Route path="/flows/builder" element={<FlowBuilder />} />
-            <Route path="/calls" element={<CallLogs />} />
-            <Route path="/quality" element={<QualityReview />} />
-            <Route path="/agents" element={<HumanAgents />} />
-            <Route path="/scheduling" element={<Scheduling />} />
-            <Route path="/followup" element={<FollowUpMessages />} />
-            <Route path="/hubspot" element={<HubSpot />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <Routes>
+            <Route element={<AppLayout />}>
+              <Route index element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/campaigns" element={<Campaigns />} />
+              <Route path="/segments" element={<LeadSegments />} />
+              <Route path="/flows" element={<ConversationFlows />} />
+              <Route path="/flows/builder" element={<FlowBuilder />} />
+              <Route path="/calls" element={<CallLogs />} />
+              <Route path="/quality" element={<QualityReview />} />
+              <Route path="/agents" element={<HumanAgents />} />
+              <Route path="/scheduling" element={<Scheduling />} />
+              <Route path="/followup" element={<FollowUpMessages />} />
+              <Route path="/hubspot" element={<HubSpot />} />
+              <Route path="/settings" element={<Settings />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
     </AppProvider>
   );
 };
